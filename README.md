@@ -2,7 +2,7 @@
 
 A [nosedive](https://github.com/sycdan/nosedive) hero repo: the repo pilots work from. It uses two capes, [nosedive-example-cape](https://github.com/sycdan/nosedive-example-cape) and [nosedive-work](https://github.com/sycdan/nosedive-work), and works [nosedive-example-base](https://github.com/sycdan/nosedive-example-base), a repo of data only. A repo is what its `.nosedive/config.yaml` enables: this one has an `id`, a workspace, and one root, its home base, in `kb/`, where its docs live and which wears its capes; the kinds it declares and the repos it registers are kept in `.nosedive/`.
 
-Its docs have kinds from three places: `idea` is the hero's own, not durable, and its ideas live in the base; `cape`, durable, is the example cape's, named like core's own on purpose; `dive`, not durable, is the work cape's. Feats are a role, not a kind: the feat here is a memo. Its tree, from the root doc in `kb/`, shows the feat with its dives and the doc made from an idea.
+Its docs have kinds from three places: `idea` is the hero's own, not durable since its doc says when one is done, and its ideas live in the base; `cape`, durable since its doc does not, is the example cape's, named like core's own on purpose; `dive`, not durable, is the work cape's. Feats are a role, not a kind: the feat here is a memo. Its tree, from the root doc in `kb/`, shows the feat with its dives and the doc made from an idea.
 
 The example cape also shows a cape action named like core's: plain `nosedive seed` runs core's, `nosedive nosedive-example-cape:seed` the cape's.
 
@@ -21,7 +21,6 @@ schema:
   type: object
   additionalProperties: false
   properties: {}
-durable: true
 EOF
 nosedive crud action "Makes an idea concrete: mints a doc of this cape's kind in the hero from it, linking the idea" --name make --meta - <<'EOF'
 usages:
@@ -79,14 +78,17 @@ git push
 The hero's own kind, `idea`; the base, registered by its origin; and a feat that works in the base on `work/ideas`:
 
 ```bash
-nosedive crud kind "An idea: kept until it is acted on or dropped, then gone" --name idea --meta - <<'EOF'
+IDEA_KIND=$(basename "$(nosedive crud kind "An idea: kept until it is acted on or dropped, then gone" --name idea --meta - <<'EOF'
 schema:
   type: object
   additionalProperties: false
   properties:
     status:
       enum: [new, kept, dropped]
-durable: false
+EOF
+)" .md)
+nosedive crud $IDEA_KIND --section "Done when" - <<'EOF'
+It is acted on or dropped.
 EOF
 DATA=$(basename "$(nosedive crud repo "Ideas, kept as data, apart from the hero" --name nosedive-example-base --meta - <<'EOF'
 trunk: main
