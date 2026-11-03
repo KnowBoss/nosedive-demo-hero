@@ -44,7 +44,7 @@ cd ..
 mkdir nosedive-example-base && cd nosedive-example-base
 git init -b main
 nosedive seed
-git remote add origin https://github.com/sycdan/nosedive-example-base.git
+git remote add origin https://github.com/Nosedive-Devex/nosedive-example-base.git
 git push -u origin main
 ```
 
@@ -57,17 +57,17 @@ cd ..
 mkdir nosedive-example-hero && cd nosedive-example-hero
 git init -b main
 nosedive seed --workspace
-git remote add origin https://github.com/sycdan/nosedive-example-hero.git
+git remote add origin https://github.com/Nosedive-Devex/nosedive-example-hero.git
 git push -u origin main
 CAPE=$(basename "$(nosedive crud repo "The example cape" --name nosedive-example-cape --meta - <<'EOF'
 remotes:
-  origin: https://github.com/sycdan/nosedive-example-cape.git
+  origin: https://github.com/Nosedive-Devex/nosedive-example-cape.git
 EOF
 )" .md)
 nosedive pass --don-cape $CAPE
 WORK=$(basename "$(nosedive crud repo "The work loop" --name nosedive-work --meta - <<'EOF'
 remotes:
-  origin: https://github.com/sycdan/nosedive-work.git
+  origin: https://github.com/Nosedive-Devex/nosedive-work.git
 EOF
 )" .md)
 nosedive pass --don-cape $WORK
@@ -93,7 +93,7 @@ EOF
 DATA=$(basename "$(nosedive crud repo "Ideas, kept as data, apart from the hero" --name nosedive-example-base --meta - <<'EOF'
 trunk: main
 remotes:
-  origin: https://github.com/sycdan/nosedive-example-base.git
+  origin: https://github.com/Nosedive-Devex/nosedive-example-base.git
 EOF
 )" .md)
 ROOT=$(sed -n 's/^id: //p' .nosedive/config.yaml)
