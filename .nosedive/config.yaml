@@ -1,5 +1,7 @@
 id: 01a18548-7b3d-73ea-9752-d32e2485a742
-last-migration: 01a175db-f8d6-7926-b240-29e8caa38e94
 workspace: ./workspace
 roots:
   - kb/01a18548-7b3d-73ea-9752-d32e2485a742.md
+migrations:
+  - 01a175db-f8d6-7926-b240-29e8caa38e94
+  - 01a19f0c-888e-79b7-ae28-66e1e45a7493
