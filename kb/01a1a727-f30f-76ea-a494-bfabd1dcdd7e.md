@@ -12,7 +12,7 @@ scopes:
       schema: b4022b746467
 meta:
   feat: 01a18548-b274-7e06-8800-f9393777f0d3
-  diver: pilot@example.com#64a8627eced4
+  outcome: landed
 ---
 
 # ideas.dcdd7e
@@ -22,3 +22,9 @@ meta:
 pilot@example.com picked it up.
 
 - nosedive-example-base: workspace/nosedive-example-base on d91d19a, working work/ideas
+
+## 2026-11-04T15:23:02.921Z landed
+
+pilot@example.com landed it.
+
+- nosedive-example-base: pushed c28831d to work/ideas
