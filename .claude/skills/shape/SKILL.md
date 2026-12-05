@@ -25,13 +25,14 @@ The first line is `spec of <feat> at <version>`. Note the version. Find the feat
 Plan a dive on the feat, then jump it. The dive copies the feat's scopes, which are read-only, so jump checks each app out at its trunk, under `workspace/`.
 
 ```sh
-nosedive crud work:dive "Check <feat> against spec <version>" --meta:feat <feat quid> --section:Brief - <<'BRIEF'
+DIVE=$(basename "$(nosedive crud work:dive "Check <feat> against spec <version>" --meta:feat <feat quid> --section:Brief - <<'BRIEF'
 Read the code in each checkout and say, for each statement of the feat's Spec, whether the code meets it. Run nothing.
 BRIEF
-nosedive jump <dive quid>
+)" .md)
+nosedive jump "$DIVE"
 ```
 
-`crud` prints the dive's path, `kb/<dive quid>.md`. `jump` prints each checkout's path. It ends by saying to pack or land only when the pilot asks; this skill says when to land.
+Run that block as written, in one shell call: `crud` mints the dive once and prints its path, `kb/<dive quid>.md`, which `DIVE` keeps as the quid. Never run a mint twice to see its output; each run mints another doc. `jump` prints each checkout's path. It ends by saying to pack or land only when the pilot asks; this skill says when to land.
 
 If you can hand work to a subagent, give it the brief and the checkout paths, and have it report back. Otherwise do it yourself:
 
@@ -50,11 +51,12 @@ nosedive land
 If anything is missing, mint one goal for this spec version, while still on the dive. Its brief lists every gap, each with the file to change:
 
 ```sh
-nosedive crud goal "Build <feat> to spec <version>" --name <feat>-<version> --meta:spec <version> --section:Brief - <<'BRIEF'
+GOAL=$(basename "$(nosedive crud goal "Build <feat> to spec <version>" --name <feat>-<version> --meta:spec <version> --section:Brief - <<'BRIEF'
 - <what is missing>, in <repo>/<file>
 BRIEF
-nosedive crud <goal quid> --parent <feat quid>
-nosedive crud <goal quid> --scopes - <<'SCOPES'
+)" .md)
+nosedive crud "$GOAL" --parent <feat quid>
+nosedive crud "$GOAL" --scopes - <<'SCOPES'
 <backend repo quid>: { work-branch: work/<feat>-<version> }
 <frontend repo quid>: { work-branch: work/<feat>-<version> }
 SCOPES
