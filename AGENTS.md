@@ -28,3 +28,7 @@ spec
 nosedive <action> --help for its usages; nosedive --help --more for each cape's version and where it was built from.
 ```
 <!-- END nosedive managed instructions -->
+
+## Skills
+
+This hero's skills are in `.claude/skills/`: `shape` checks a feat's code against its spec and plans a goal for the gap, and `build` builds those goals. When asked to shape or build a feat and your harness has no skill tool, read that skill's `SKILL.md` and follow it.
