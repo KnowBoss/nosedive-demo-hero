@@ -1,0 +1,80 @@
+---
+name: shape
+description: Shape a feat. Checks whether the code meets the feat's spec at its current version, and mints a goal for the gap. Use when asked to shape a feat.
+---
+
+# Shape a feat
+
+Shaping answers one question: does the code meet the feat's `## Spec` as it reads now? When it does not, it leaves a goal under the feat that says what is missing, for the build skill to build. It never changes code.
+
+Run every command from the hero's root, the folder holding `.nosedive/`. `<feat>` is the feat's name or quid, for example `health-page`.
+
+## 1. Version the spec
+
+```sh
+nosedive version <feat>
+```
+
+The first line is `spec of <feat> at <version>`. Note the version. Find the feat's quid, since crud takes quids, not names: `grep -l '^name: <feat>$' kb/*.md` prints `kb/<feat quid>.md`.
+
+- A line starting `implements <version>:` means a goal already plans this version of the spec. Say `spec of <feat> is unchanged at <version>: <that goal> plans it`, and stop. Do nothing else.
+- Otherwise go on. Note any `older <version>: goal <name> (<quid>)` lines: those goals planned an earlier version of the spec.
+
+## 2. Check the code on a read-only dive
+
+Plan a dive on the feat, then jump it. The dive copies the feat's scopes, which are read-only, so jump checks each app out at its trunk, under `workspace/`.
+
+```sh
+nosedive crud work:dive "Check <feat> against spec <version>" --meta:feat <feat quid> --section:Brief - <<'BRIEF'
+Read the code in each checkout and say, for each statement of the feat's Spec, whether the code meets it. Run nothing.
+BRIEF
+nosedive jump <dive quid>
+```
+
+`crud` prints the dive's path, `kb/<dive quid>.md`. `jump` prints each checkout's path. It ends by saying to pack or land only when the pilot asks; this skill says when to land.
+
+If you can hand work to a subagent, give it the brief and the checkout paths, and have it report back. Otherwise do it yourself:
+
+- Read `nosedive crud --read <feat quid>`: its `## Spec` is what the code must do.
+- Read the code in each checkout. Do not run it, test it, install anything or change any file.
+- For each statement of the spec, decide: met, or not met and what is missing, naming the file.
+
+## 3. Record what you found
+
+If the code meets every statement, land the dive, say `<feat> meets spec <version>`, and stop:
+
+```sh
+nosedive land
+```
+
+If anything is missing, mint one goal for this spec version, while still on the dive. Its brief lists every gap, each with the file to change:
+
+```sh
+nosedive crud goal "Build <feat> to spec <version>" --name <feat>-<version> --meta:spec <version> --section:Brief - <<'BRIEF'
+- <what is missing>, in <repo>/<file>
+BRIEF
+nosedive crud <goal quid> --parent <feat quid>
+nosedive crud <goal quid> --scopes - <<'SCOPES'
+<backend repo quid>: { work-branch: work/<feat>-<version> }
+<frontend repo quid>: { work-branch: work/<feat>-<version> }
+SCOPES
+```
+
+The repo quids are the feat's scopes: `nosedive crud <feat quid>` lists them under `scopes`, each a key with `{}` after it. Give the goal only the repos its gaps touch.
+
+The new goal plans the whole spec, so drop each goal from an `older` line in step 1. Record why under the feat first, then drop it:
+
+```sh
+nosedive crud <feat quid> --section:Dropped.<old goal quid> - <<'WHY'
+Replaced by <new goal name>, which builds spec <version>.
+WHY
+nosedive crud --drop <old goal quid>
+```
+
+Then land the dive, which puts the goal on the hero's trunk:
+
+```sh
+nosedive land
+```
+
+Say `spec of <feat> at <version>: <goal name> plans <the gaps>`.
