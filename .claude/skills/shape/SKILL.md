@@ -42,11 +42,20 @@ If you can hand work to a subagent, give it the brief and the checkout paths, an
 
 ## 3. Record what you found
 
-If the code meets every statement, land the dive, say `<feat> meets spec <version>`, and stop:
+`<dive quid>` below is the dive you jumped in step 2: jump's `dive kb/<dive quid>.md` line.
+
+If the code meets every statement, land the dive, then record and drop it, so it no longer counts as open work:
 
 ```sh
 nosedive land
+nosedive crud <feat quid> --section:Dropped.<dive quid> - <<'CHECKED'
+Checked spec <version>: met.
+CHECKED
+nosedive crud --drop <dive quid>
+git push
 ```
+
+Say `<feat> meets spec <version>`, and stop.
 
 If anything is missing, mint one goal for this spec version, while still on the dive. Its brief lists every gap, each with the file to change:
 
@@ -73,10 +82,17 @@ WHY
 nosedive crud --drop <old goal quid>
 ```
 
-Then land the dive, which puts the goal on the hero's trunk:
+Then land the dive, which puts the goal on the hero's trunk, and record and drop the dive, so it no longer counts as open work:
 
 ```sh
 nosedive land
+nosedive crud <feat quid> --section:Dropped.<dive quid> - <<'CHECKED'
+Checked spec <version>: gaps planned in <goal name>.
+CHECKED
+nosedive crud --drop <dive quid>
+git push
 ```
+
+The dive is dropped after it landed, so these commits are only on your checkout until `git push` puts them on the hero's trunk.
 
 Say `spec of <feat> at <version>: <goal name> plans <the gaps>`.
