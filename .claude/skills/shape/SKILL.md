@@ -5,20 +5,20 @@ description: Shape a feat. Checks whether the code meets the feat's spec at its 
 
 # Shape a feat
 
+If step 1's script says `Shaping is done`, report that line and stop: run no other command.
+
 Shaping answers one question: does the code meet the feat's `## Spec` as it reads now? When it does not, it leaves a goal under the feat that says what is missing, for the build skill to build. It never changes code.
 
-Run every command from the hero's root, the folder holding `.nosedive/`. `<feat>` is the feat's name or quid, for example `health-page`.
+Run every command from the hero's root, the folder holding `.nosedive/`. `<feat>` is the feat's name, for example `health-page`.
 
-## 1. Version the spec
+## 1. Check whether there is anything to shape
 
 ```sh
-nosedive version <feat>
+.claude/skills/shape/check.sh <feat>
 ```
 
-The first line is `spec of <feat> at <version>`. Note the version. Find the feat's quid, since crud takes quids, not names: `grep -l '^name: <feat>$' kb/*.md` prints `kb/<feat quid>.md`.
-
-- A line starting `implements <version>:` means a goal already plans this version of the spec. Say `spec of <feat> is unchanged at <version>: <that goal> plans it`, and stop. Do nothing else.
-- Otherwise go on. Note any `older <version>: goal <name> (<quid>)` lines: those goals planned an earlier version of the spec.
+- If it prints `spec of <feat> is unchanged at <version>: <goal> plans it. Shaping is done; run nothing else.`, report that line and stop.
+- Otherwise its last line is `SHAPE: continue with step 2 (version <version>, feat <feat quid>)`: use that version and quid below. Above it, any `older <version>: goal <name> (<quid>)` lines name goals that planned an earlier version of the spec.
 
 ## 2. Check the code on a read-only dive
 
