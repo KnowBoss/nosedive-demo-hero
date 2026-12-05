@@ -32,3 +32,5 @@ nosedive <action> --help for its usages; nosedive --help --more for each cape's 
 ## Skills
 
 This hero's skills are in `.claude/skills/`: `shape` checks a feat's code against its spec and plans a goal for the gap, and `build` builds those goals. When asked to shape or build a feat and your harness has no skill tool, read that skill's `SKILL.md` and follow it.
+
+Edit kb docs only with `nosedive crud`, which commits each edit; never edit a `kb/*.md` file by hand. crud names a doc by its quid: `grep -l '^name: <name>$' kb/*.md` finds it.
