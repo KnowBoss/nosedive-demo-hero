@@ -15,7 +15,7 @@ Run every command from the hero's root, the folder holding `.nosedive/`. `<feat>
 nosedive version <feat>
 ```
 
-The first line is `spec of <feat> at <version>`. Note the version and the feat's quid (`nosedive crud <feat>` prints its `id`).
+The first line is `spec of <feat> at <version>`. Note the version. Find the feat's quid, since crud takes quids, not names: `grep -l '^name: <feat>$' kb/*.md` prints `kb/<feat quid>.md`.
 
 - A line starting `implements <version>:` means a goal already plans this version of the spec. Say `spec of <feat> is unchanged at <version>: <that goal> plans it`, and stop. Do nothing else.
 - Otherwise go on. Note any `older <version>: goal <name> (<quid>)` lines: those goals planned an earlier version of the spec.
@@ -31,11 +31,11 @@ BRIEF
 nosedive jump <dive quid>
 ```
 
-`crud` prints the dive's path, `kb/<dive quid>.md`. `jump` prints each checkout's path.
+`crud` prints the dive's path, `kb/<dive quid>.md`. `jump` prints each checkout's path. It ends by saying to pack or land only when the pilot asks; this skill says when to land.
 
 If you can hand work to a subagent, give it the brief and the checkout paths, and have it report back. Otherwise do it yourself:
 
-- Read `nosedive crud --read <feat>`: its `## Spec` is what the code must do.
+- Read `nosedive crud --read <feat quid>`: its `## Spec` is what the code must do.
 - Read the code in each checkout. Do not run it, test it, install anything or change any file.
 - For each statement of the spec, decide: met, or not met and what is missing, naming the file.
 
@@ -60,7 +60,7 @@ nosedive crud <goal quid> --scopes - <<'SCOPES'
 SCOPES
 ```
 
-The repo quids are the feat's scopes: `nosedive crud <feat>` lists them under `scopes`, each a key with `{}` after it. Give the goal only the repos its gaps touch.
+The repo quids are the feat's scopes: `nosedive crud <feat quid>` lists them under `scopes`, each a key with `{}` after it. Give the goal only the repos its gaps touch.
 
 The new goal plans the whole spec, so drop each goal from an `older` line in step 1. Record why under the feat first, then drop it:
 

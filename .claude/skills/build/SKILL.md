@@ -15,7 +15,7 @@ Run every command from the hero's root, the folder holding `.nosedive/`. `<feat>
 nosedive version <feat>
 ```
 
-Each line starting `implements <version>: goal <name> (<quid>)` is a goal to build.
+Each line starting `implements <version>: goal <name> (<quid>)` is a goal to build. Find the feat's quid, since crud takes quids, not names: `grep -l '^name: <feat>$' kb/*.md` prints `kb/<feat quid>.md`.
 
 - If there are none, say `<feat> is built: nothing under it is left to build`, and stop. (If the output shows `older` lines and no `implements` line, the spec changed since it was shaped: say so, and that it needs shaping first.)
 
@@ -31,7 +31,7 @@ Jump checks each repo the goal scopes out under `workspace/`, on a branch for th
 
 If you can hand work to a subagent, give it the goal's path and the checkout paths, and have it do the rest of this step and report back. Otherwise do it yourself:
 
-- Read `nosedive crud --read <goal quid>` for what to change, and `nosedive crud --read <feat>` for its `## Spec`, which the result must meet.
+- Read `nosedive crud --read <goal quid>` for what to change, and `nosedive crud --read <feat quid>` for its `## Spec`, which the result must meet.
 - Change the code in the checkouts. Keep each change small and in the style of the code around it.
 - Check what you can without a network: `python3 -m py_compile app.py` in the backend, and read the frontend change over again.
 - Commit in each checkout you changed: `git -C workspace/<repo> add -A && git -C workspace/<repo> commit -m "<what changed>"`.
@@ -51,7 +51,10 @@ nosedive crud <feat quid> --section:Dropped.<goal quid> - <<'BUILT'
 Built spec <version> on work/<branch>, in <the repos it changed>.
 BUILT
 nosedive crud --drop <goal quid>
+git push
 ```
+
+The goal is dropped after its dive landed, so these commits are only on your checkout until `git push` puts them on the hero's trunk.
 
 ## 4. Report
 
