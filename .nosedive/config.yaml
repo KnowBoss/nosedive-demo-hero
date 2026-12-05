@@ -8,6 +8,7 @@ migrations:
   - 01a1a718-1a44-7bbb-991c-9a0f584f2549
   - 01a1b15a-d92b-7f44-ae1b-3f41e24eb3ef
   - 01a1b3c3-5311-77d3-a3b8-9d851c6b456c
+  - 01a2439c-1ba2-7423-a2f6-9b5947168169:01a1b3d8-387a-7abf-8262-80910ae9fdbb
 workspace: ./workspace
 roots:
   - kb/01a2439b-e6b8-7766-abfa-1f3c22bc2708.md
