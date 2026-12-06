@@ -12,3 +12,4 @@ migrations:
 workspace: ./workspace
 roots:
   - kb/01a2439b-e6b8-7766-abfa-1f3c22bc2708.md
+  - kb/01a248dc-47b4-727b-8e20-20e75363eb40.md
