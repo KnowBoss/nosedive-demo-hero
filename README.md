@@ -1,4 +1,4 @@
-# nosedive-demo-hero
+# [nosedive-demo-hero](kb/01a2439b-e6b8-7766-abfa-1f3c22bc2708.md)
 
 The hero the [nosedive](https://nosedive.dev) demo runs from. An agent shapes and builds one feat, [health-page](kb/01a2439c-eaae-72c9-914e-baad573bd5cc.md), across two app repos, [nosedive-demo-backend](https://github.com/KnowBoss/nosedive-demo-backend) and [nosedive-demo-frontend](https://github.com/KnowBoss/nosedive-demo-frontend), with two skills:
 
